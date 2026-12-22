@@ -1,0 +1,120 @@
+/* style.css — mobile first. Colores y fuentes: variables en :root (las pisa config.js). */
+:root{--rosa:#f8c8dc;--rc:#fde8f0;--ro:#d9558b;--negro:#0d0d0d;--ft:'Boldonse','Arial Black',sans-serif;--fx:'Plus Jakarta Sans',system-ui,sans-serif;--r:18px;--velo:#0d0d0df2;--gap:52px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px;scrollbar-gutter:stable}
+/* Lenis (css recomendado): con inercia desactiva el smooth nativo para que no compitan */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
+body{background:var(--negro);color:var(--rc);font:400 1rem/1.6 var(--fx);overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+/* From Uiverse.io by 1k24bytes - https://uiverse.io/1k24bytes/hot-cow-99
+   MIT License, Copyright (c) 1k24bytes — adaptado a rosa pastel y más grande */
+.bgp{position:fixed;inset:-400px;z-index:-1;opacity:.7;will-change:transform;background:radial-gradient(circle at 100% 50%,#f8c8dc 0% 2%,#fde8f0 3% 5%,transparent 6%),radial-gradient(circle at 0% 50%,#f8c8dc 0% 2%,#fde8f0 3% 5%,transparent 6%),radial-gradient(ellipse at 50% 0%,#d9558b 0% 3%,transparent 4%) 40px 40px,radial-gradient(circle at 50% 50%,#fde8f0 0% 1%,#f8c8dc 2% 3%,#d9558b 4% 5%,transparent 6%) 80px 80px,repeating-linear-gradient(45deg,#111,#111 20px,#1c1c1c 20px,#1c1c1c 40px);background-size:200px 200px,200px 200px,200px 200px,400px 400px,100% 100%}
+/* El patrón se mueve con transform desde app.js (se repite cada 400px). Los textos van siempre sobre un velo oscuro (--velo). */
+h1,h2,h3{font-family:var(--ft);font-weight:400;line-height:1.3;text-align:center}
+h2{font-size:clamp(1.15rem,4.6vw,2rem);color:var(--rosa)}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 12px;background:var(--velo);backdrop-filter:blur(8px);flex-wrap:wrap}
+.top nav{display:none;gap:18px}.top nav a{text-decoration:none;font-weight:600}
+.brand{display:flex;flex-direction:column;align-items:center;line-height:1.2;text-decoration:none;color:var(--rosa)}
+.b1{font:1.15rem var(--ft)}.b2{font:700 .7rem var(--fx);color:var(--rc);letter-spacing:.03em}
+.mini,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--rosa);color:#111;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:var(--fx);font-size:1rem}
+.btn.alt{background:transparent;color:var(--rosa);border:2px solid var(--rosa)}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:90px 20px 50px;text-align:center}
+.hero h1{font-size:clamp(1.1rem,5vw,2.2rem)}
+.hero h1 span{display:block}.hero h1 .b1{font-size:clamp(2rem,10vw,3.6rem)}.hero h1 .b2{font:700 clamp(.85rem,3.6vw,1.2rem) var(--fx);color:var(--rc);letter-spacing:.03em;margin-top:6px}.lead{max-width:34ch;font-size:1.1rem}
+.hero h1,.hero .lead{background:var(--velo);border:1px solid #f8c8dc55;border-radius:20px;padding:14px 24px}
+/* Entrada del hero: cada bloque con retraso aleatorio (--d) y las palabras en secuencia (--i) al terminar el preloader */
+.hero>*{opacity:0;transition:opacity .9s ease var(--d,0s)}body.ready .hero>*{opacity:1}
+.hero .w{opacity:0;transition:opacity .7s ease calc(.5s + var(--i,0)*.07s)}body.ready .hero .w{opacity:1}
+/* Reveal palabra por palabra (el opacity/transform los escribe app.js con el scroll) */
+.w{display:inline-block}
+/* Logo grande con barrido de luz diagonal */
+.logo-wrap{--rx:0deg;--ry:0deg;--rz:0deg;width:min(94vw,56svh,720px);display:grid;place-items:center;perspective:700px}
+#pre .logo-wrap{width:min(60vw,300px)}
+.logo{grid-area:1/1;width:100%;transform:rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--rz));will-change:transform;filter:drop-shadow(0 0 22px #f8c8dc88)}
+.glint{filter:brightness(2.8) saturate(.2) drop-shadow(0 0 8px #fff);-webkit-mask:linear-gradient(115deg,transparent 42%,#000 50%,transparent 58%) 100% 0/250% 100% no-repeat;mask:linear-gradient(115deg,transparent 42%,#000 50%,transparent 58%) 100% 0/250% 100% no-repeat;animation:glint 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes glint{0%{-webkit-mask-position:100% 0;mask-position:100% 0}55%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo.nologo{display:none}
+#pre{position:fixed;inset:0;z-index:99;background:var(--negro);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transition:opacity .6s,visibility .6s}#pre.off{opacity:0;visibility:hidden}
+/* From Uiverse.io by JkHuger - https://uiverse.io/JkHuger/fuzzy-mouse-64
+   MIT License, Copyright (c) JkHuger (JkHuger) */
+.loader{position:relative;box-sizing:border-box;background-clip:padding-box;width:150px;height:150px;border-radius:100px;border:4px solid #ffffff1a;-webkit-mask:linear-gradient(#0000001a,#000 90%);mask:linear-gradient(#0000001a,#000 90%);transform-origin:50% 60%;transform:perspective(200px) rotateX(66deg);animation:sw 1.2s infinite}
+#pre .loader{margin-top:-58px} /* el anillo está inclinado: su caja es más alta que lo que se ve, esto lo acerca al logo */
+.loader:before,.loader:after{content:"";position:absolute;margin:-4px;box-sizing:inherit;width:inherit;height:inherit;border-radius:inherit;opacity:.05;border:inherit;border-color:transparent;animation:ss 1.2s cubic-bezier(.6,.2,0,.8) infinite,sf 1.2s linear infinite}
+.loader:before{border-top-color:var(--rosa)}.loader:after{border-top-color:#fff;animation-delay:.3s}
+@keyframes ss{100%{transform:rotate(360deg)}}@keyframes sf{20%{opacity:.1}40%{opacity:1}60%{opacity:.1}}@keyframes sw{0%,100%{transform:perspective(200px) rotateX(66deg)}50%{transform:perspective(200px) rotateX(68deg)}}
+main{overflow-x:clip}
+/* Espaciado generoso: el parallax mueve cada elemento hasta ±24px, así nada se pisa ni se tapa */
+.sec{max-width:1040px;width:calc(100% - 28px);margin:clamp(40px,6vw,72px) auto;padding:64px 20px;background:var(--velo);border:1px solid #f8c8dc55;border-radius:26px;display:flex;flex-direction:column;align-items:center;gap:var(--gap);text-align:center}
+.sub{max-width:52ch}.sec>h2+.sub{margin-top:calc(14px - var(--gap))}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:44px 28px;width:100%}.grid>*{flex:1 1 260px;max-width:300px}.g5{gap:28px 20px}.g5>*{flex:1 1 130px;max-width:190px}
+/* From Uiverse.io by arshshaikh06 - https://uiverse.io/arshshaikh06/hard-cobra-69
+   MIT License, Copyright (c) https://codepen.io/arsh-shaikh/pen/ZELZwWq?editors=1100, arshshaikh06 (Arsh Shaikh) — adaptada: foto 3:4 + barra que se expande */
+.card{position:relative;width:100%;aspect-ratio:3/4;border-radius:1em;overflow:hidden;box-shadow:0 10px 20px #0008;background:linear-gradient(160deg,var(--rosa),#2a2a2a);cursor:pointer;border:0;padding:0;text-align:left;color:#fff;font-family:var(--fx)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;inset:auto 10px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 14px;border-radius:14px;color:#fff;background:rgba(20,20,20,.38);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 8px 24px #0006,inset 0 1px 0 #ffffff40;text-shadow:0 1px 6px #0009;transition:background .3s}
+.bar h3{font-size:.62rem;line-height:1.4;color:#fff}
+.bar>b{color:var(--rosa);font-size:.85rem;max-height:24px;overflow:hidden;transition:opacity .2s,max-height .3s}
+/* Reposo: solo nombre + "Ver más". Al abrir: descripción, duración y botón */
+.more{display:grid;grid-template-rows:0fr;opacity:0;width:100%;transition:grid-template-rows .35s ease,opacity .3s ease}
+.more>div{min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:10px}
+.more p{font-size:.85rem;line-height:1.45;margin-top:8px}
+.more .btn{min-height:44px;padding:0 20px;font-size:.9rem;text-shadow:none}
+.card:focus-within .bar,.card.open .bar{background:rgba(20,20,20,.6)}
+.card:focus-within .more,.card.open .more{grid-template-rows:1fr;opacity:1}
+.card:focus-within .bar>b,.card.open .bar>b{max-height:0;opacity:0}
+@media(hover:hover){.card:hover .bar{background:rgba(20,20,20,.6)}.card:hover .more{grid-template-rows:1fr;opacity:1}.card:hover .bar>b{max-height:0;opacity:0}}
+.panel,.step,.week div{background:#111d;border:1px solid #f8c8dc55;border-radius:var(--r);padding:22px}
+.step{width:100%}.step b{font-family:var(--ft);color:var(--rosa);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;padding:0}
+.chips li,.chip{min-height:48px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;border:2px solid var(--rosa);background:transparent;color:var(--rc);font:600 .95rem var(--fx);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rosa);color:#111}
+#f{width:100%;max-width:620px;display:flex;flex-direction:column;gap:28px;align-items:center}
+fieldset{border:0;padding:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}legend{font-weight:700;color:var(--rosa);margin-bottom:6px;text-align:center}
+.fld{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;text-align:center;margin-bottom:12px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid #f8c8dc88;background:#000;color:#fff;font:1rem var(--fx)}
+.fld.ck{flex-direction:row;align-items:flex-start;justify-content:center;gap:12px;text-align:left}.ck input{width:26px;min-height:26px;margin-top:3px}
+small,.nota{opacity:.8;font-size:.85rem}.err{color:#ffb3c9;font-weight:700;min-height:1.2em}.hp{position:absolute;left:-9999px}
+.week div{font-size:.9rem}.week b{display:block;color:var(--rosa)}
+#mapa{width:100%;max-width:700px;height:300px;border:0;border-radius:var(--r)}
+.faq{width:100%;max-width:720px;display:flex;flex-direction:column;gap:18px;text-align:center}
+details{background:#111d;border:1px solid #f8c8dc55;border-radius:14px;padding:14px 18px}summary{cursor:pointer;font-weight:700;min-height:28px;list-style:none;display:flex;align-items:center;justify-content:center;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:'+';color:var(--rosa);font-size:1.3rem;line-height:1}details[open] summary::after{content:'\2212'}details p{margin-top:8px}
+footer{background:var(--velo);border-top:1px solid #f8c8dc55;text-align:center;padding:40px 20px 120px;display:flex;flex-direction:column;gap:12px;align-items:center;font-size:.85rem}.lnk{background:none;border:0;color:var(--rosa);text-decoration:underline;font:inherit;cursor:pointer;min-height:48px}
+dialog{border:2px solid var(--rosa);border-radius:var(--r);background:#111;color:var(--rc);max-width:min(92vw,460px);padding:20px;margin:auto}dialog::backdrop{background:#000b}
+.x{position:absolute;top:6px;right:10px;font-size:2rem;background:none;border:0;color:var(--rosa);cursor:pointer;min-width:48px;min-height:48px}
+#mb{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}#mb img{width:60%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}#mb h3{font-size:.85rem;color:var(--rosa)}
+/* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/tender-moose-30
+   MIT License, Copyright (c) marcelodolza (Marcelo Dolza), chase2k25 (chandu.exe) — adaptado a rosa y negro (versión simplificada) */
+.wb{position:relative;width:230px;height:76px;border-radius:18px;transform:rotate(-3deg) skewX(-2deg);cursor:pointer;text-decoration:none;font:700 1.15rem var(--fx);letter-spacing:-.5px;display:block}
+.wb .bg{position:absolute;inset:0;border-radius:18px;background:#3a2a31;filter:blur(1px);box-shadow:-7px 6px 0 #f8c8dc66,-14px 12px 0 #f8c8dc40,-21px 18px 4px #f8c8dc26,-28px 24px 8px #f8c8dc1a}
+.wb .wrap{position:absolute;inset:0;border-radius:18px;overflow:hidden;padding:3px;background:linear-gradient(#fde8f0,#d9558b);transform:translate(6px,-6px);transition:.3s}
+.wb .wrap::before{content:"";position:absolute;inset:0;margin:auto;width:120px;height:300px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0;animation:spin 3s linear infinite;transition:.4s}
+.wb:hover .wrap,.wb:focus-visible .wrap{transform:translate(8px,-8px)}.wb:hover .wrap::before{opacity:1}.wb:active .wrap{transform:translate(3px,-3px)}
+.wb .in{position:relative;height:100%;display:flex;align-items:center;justify-content:center;gap:14px;border-radius:15px;overflow:hidden;color:#111;background:linear-gradient(#fde8f0,#f4a6c6);box-shadow:inset -2px 12px 11px -5px #fff,inset 1px -3px 11px #0004}
+.wb .t{transition:transform .35s,opacity .35s,filter .35s}.wb .t2{position:absolute;opacity:0;transform:translateY(70%);filter:blur(6px)}
+.wb:hover .t1{opacity:0;transform:translateY(-70%);filter:blur(3px)}.wb:hover .t2{opacity:1;transform:none;filter:none}
+.ar{width:24px;height:3px;background:#111;border-radius:2px;position:relative;animation:sa 1s ease-in-out infinite}.ar:before,.ar:after{content:"";position:absolute;right:0;width:12px;height:3px;background:#111;border-radius:2px;transform-origin:right}.ar:before{transform:rotate(44deg)}.ar:after{transform:rotate(-44deg)}
+@keyframes sa{50%{transform:translateX(5px)}}.wb:hover .ar{display:none}
+/* From Uiverse.io by Gaurang7717 - https://uiverse.io/Gaurang7717/witty-gecko-80
+   MIT License, Copyright (c) vinodjangid07 (Vinod Jangid), Gaurang7717 (gaurang dumaniya) — adaptado a rosa, fijo abajo a la derecha y renombrado (.wa-*) */
+.wa-btn{position:fixed;right:22px;bottom:22px;z-index:30;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border:none;background-color:transparent;border-radius:7px;cursor:pointer;text-decoration:none;transition:all .3s}
+.wa-svg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background-color:transparent;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);letter-spacing:.8px;border-radius:10px;transition:all .3s;border:1px solid rgba(156,156,156,.466)}
+.wa-bg{position:absolute;width:100%;height:100%;background:var(--ro);z-index:-1;border-radius:9px;pointer-events:none;transition:all .3s}
+.wa-btn:hover .wa-bg,.wa-btn:focus-visible .wa-bg{transform:rotate(35deg);transform-origin:bottom}
+.wa-btn:hover .wa-svg,.wa-btn:focus-visible .wa-svg{background-color:rgba(156,156,156,.466)}
+/* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/gentle-penguin-44
+   MIT License, Copyright (c) vikas7754 (Vikas), vinodjangid07 (Vinod Jangid) */
+.soc{padding-top:150px}.ig-c{position:relative;cursor:pointer;font-size:17px;margin-bottom:40px}
+.ig-tip{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:10px;opacity:0;pointer-events:none;transition:all .3s;border-radius:15px;white-space:nowrap;box-shadow:inset 5px 5px 5px #0003,inset -5px -5px 15px #ffffff1a,5px 5px 15px #0000004d,-5px -5px 15px #ffffff1a}
+.ig-pro{background:#2a2b2f;border-radius:10px 15px;padding:10px;border:1px solid #52382f}
+.ig-c:hover .ig-tip,.ig-c:focus-within .ig-tip{top:-150px;opacity:1;pointer-events:auto}
+.ig-icon{text-decoration:none;color:#fff;display:block;position:relative}.ig-layer{width:55px;height:55px;transition:transform .3s}.ig-icon:hover .ig-layer{transform:rotate(-35deg) skew(20deg)}
+.ig-layer span{position:absolute;inset:0;border:1px solid #e6683c;border-radius:15px;transition:all .3s}
+.ig-icon:hover .ig-layer span:nth-child(1){opacity:.2}.ig-icon:hover .ig-layer span:nth-child(2){opacity:.4;transform:translate(5px,-5px)}.ig-icon:hover .ig-layer span:nth-child(3){opacity:.6;transform:translate(10px,-10px)}.ig-icon:hover .ig-layer span:nth-child(4){opacity:.8;transform:translate(15px,-15px)}.ig-icon:hover .ig-layer span:nth-child(5){opacity:1;transform:translate(20px,-20px)}
+.igsvg{display:flex;align-items:center;justify-content:center;background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888)}
+.ig-text{position:absolute;left:50%;bottom:-5px;opacity:0;font-weight:500;color:#e6683c;transform:translateX(-50%);transition:bottom .3s,opacity .3s}.ig-icon:hover .ig-text{bottom:-35px;opacity:1}
+.ig-user{display:flex;gap:10px}.ig-img{width:50px;height:50px;font-size:25px;font-weight:700;color:var(--rosa);border:1px solid #e6683c;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--negro);overflow:hidden;padding:5px}
+.ig-img img{width:100%;height:100%;object-fit:contain}.ig-img img.nologo{display:none}.ig-img:has(img.nologo)::after{content:'S'}
+.ig-name{font-size:17px;font-weight:700;color:#e6683c;text-align:left}.ig-det{color:#fff}.ig-un{text-align:left}.ig-about{color:#ccc;padding-top:5px}
+@media(min-width:760px){.top nav{display:flex}.b1{font-size:1.3rem}.b2{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero>*,.hero .w{opacity:1}html{scroll-behavior:auto}}
